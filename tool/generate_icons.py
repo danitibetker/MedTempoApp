@@ -90,7 +90,7 @@ def _ensure_gradle_wrapper():
     if os.path.exists(jar) and os.path.getsize(jar) > 10000:
         return
     url = ("https://raw.githubusercontent.com/gradle/gradle/"
-           "v8.14.0/gradle/wrapper/gradle-wrapper.jar")
+           "v9.3.1/gradle/wrapper/gradle-wrapper.jar")
     os.makedirs(os.path.dirname(jar), exist_ok=True)
     urllib.request.urlretrieve(url, jar)
     print("fetched gradle-wrapper.jar", os.path.getsize(jar))
