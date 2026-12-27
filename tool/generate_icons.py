@@ -80,3 +80,19 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# --- CI bootstrap: gradle-wrapper.jar is binary and cannot be pushed via
+# snapshot sync, so fetch it from the official Gradle repo if missing.
+def _ensure_gradle_wrapper():
+    import urllib.request
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    jar = os.path.join(root, "android/gradle/wrapper/gradle-wrapper.jar")
+    if os.path.exists(jar) and os.path.getsize(jar) > 10000:
+        return
+    url = ("https://raw.githubusercontent.com/gradle/gradle/"
+           "v8.14.0/gradle/wrapper/gradle-wrapper.jar")
+    os.makedirs(os.path.dirname(jar), exist_ok=True)
+    urllib.request.urlretrieve(url, jar)
+    print("fetched gradle-wrapper.jar", os.path.getsize(jar))
+
+_ensure_gradle_wrapper()
