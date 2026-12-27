@@ -160,5 +160,5 @@ JVM_OPTS[${#JVM_OPTS[*]}]="-Dorg.gradle.appname=$APP_BASE_NAME"
 "$JAVACMD" "${JVM_OPTS[@]}" -classpath "$CLASSPATH" org.gradle.wrapper.GradleWrapperMain "$@" > /tmp/gradle.log 2>&1
 code=$?
 cat /tmp/gradle.log
-if [ $code -ne 0 ]; then grep -iE "error|exception|failed|what went wrong" -A3 /tmp/gradle.log | head -60 | while IFS= read -r line; do echo "::error::$line"; done; fi
+if [ $code -ne 0 ]; then grep -A40 "What went wrong" /tmp/gradle.log | head -80 | while IFS= read -r line; do echo "::error::$line"; done; fi
 exit $code
